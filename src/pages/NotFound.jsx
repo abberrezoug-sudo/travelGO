@@ -1,0 +1,1 @@
+import { Link } from 'react-router-dom';import { Compass } from 'lucide-react';export default function NotFound(){return <main className="container missing-state"><Compass size={44}/><span className="eyebrow">A small detour</span><h1>This page wandered off.</h1><p>Let's get you back somewhere lovely.</p><Link className="button button-dark" to="/">Back to TravelGo</Link></main>}

@@ -1,0 +1,5 @@
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Compass, Heart, Menu, X, BriefcaseBusiness } from 'lucide-react';
+import { useTravel } from '../context/TravelContext.jsx';
+export default function Navbar(){const [open,setOpen]=useState(false);const {favorites,bookings}=useTravel();const close=()=>setOpen(false);return <header className="nav-wrap"><nav className="nav container"><Link to="/" className="brand" onClick={close}><span className="brand-mark"><Compass size={22}/></span>travel<span>go</span></Link><button className="menu-toggle" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><div className={`nav-links ${open?'open':''}`}><NavLink to="/explore" onClick={close}>Explore</NavLink><NavLink to="/favorites" onClick={close}>Favorites <small>{favorites.length}</small></NavLink><NavLink to="/trips" onClick={close}>My trips <small>{bookings.length}</small></NavLink><Link className="nav-cta" to="/explore" onClick={close}><BriefcaseBusiness size={16}/> Plan a trip</Link></div></nav></header>}
